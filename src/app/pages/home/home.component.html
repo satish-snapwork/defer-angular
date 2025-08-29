@@ -1,0 +1,23 @@
+<h1>Welcome to Defer POC</h1>
+
+<!-- Deferred Profile Section: Loads on viewport -->
+@defer (on timer(2000ms))
+{
+<app-profile></app-profile>
+}
+@placeholder {
+<ngx-skeleton-loader count="3" appearance="line" [theme]="{ height: '20px', width: '90%', margin: '10px 0' }">
+</ngx-skeleton-loader>
+}
+
+<hr />
+
+<!-- Deferred Dashboard Section: Loads on interaction -->
+@defer (on interaction)
+{
+<app-dashboard></app-dashboard>
+}
+@placeholder {
+<ngx-skeleton-loader count="5" appearance="line" [theme]="{ height: '18px', width: '80%', margin: '8px 0' }">
+</ngx-skeleton-loader>
+}
